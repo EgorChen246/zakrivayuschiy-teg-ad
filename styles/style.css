@@ -208,3 +208,22 @@
     inset-inline-end: 13px;
   }
 }
+
+.card__like-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.card__like-button:hover::before {
+  transform: scaleX(1);
+}
+
+.card__like-button .button__text {
+  color: var(--background-color);
+  mix-blend-mode: difference;
+}

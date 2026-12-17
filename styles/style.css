@@ -75,22 +75,6 @@
   filter: brightness(1.2) contrast(1.5) saturate(1.5);
 }
 
-.card__label {
-  text-shadow:
-    -1px 0 #fff,
-    1px 0 #fff,
-    0 -1px #fff,
-    0 1px #fff;
-}
-
-@supports (text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff) {
-  .card__label {
-    -webkit-text-stroke: 1px #fff;
-    text-stroke: 1px #fff;
-    text-shadow: none;
-  }
-}
-
 .main {
   display: flex;
   flex-direction: column;
@@ -135,6 +119,18 @@
   font-size: 14px;
   opacity: 0.5;
   mix-blend-mode: hard-light;
+  text-shadow:
+    -1px 0 #fff,
+    1px 0 #fff,
+    0 -1px #fff,
+    0 1px #fff;
+}
+
+@supports (text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff) {
+  .card__label {
+    -webkit-text-stroke: 1px #fff;
+    text-shadow: none;
+  }
 }
 
 .card__content {
@@ -203,12 +199,6 @@
   line-height: 0.9;
 }
 
-@media (width <= 375px) {
-  .card__label {
-    inset-inline-end: 13px;
-  }
-}
-
 .card__like-button::before {
   content: '';
   position: absolute;
@@ -239,6 +229,7 @@
   color: var(--accent-color);
   background-color: var(--background-color);
   cursor: pointer;
+  transition: box-shadow 0.3s ease;
 }
 
 .save-button__icon {
@@ -246,6 +237,8 @@
   z-index: 1;
   inline-size: 21px;
   block-size: 21px;
+  color: var(--background-color);
+  mix-blend-mode: difference;
 }
 
 .dialog {
@@ -289,10 +282,6 @@
   background-color: var(--background-color);
   text-transform: uppercase;
   cursor: pointer;
-}
-
-.save-button,
-.dialog__button {
   transition: box-shadow 0.3s ease;
 }
 
@@ -323,13 +312,16 @@
 }
 
 .save-button .button__text,
-.dialog__button .button__text,
-.save-button__icon {
+.dialog__button .button__text {
   color: var(--background-color);
   mix-blend-mode: difference;
 }
 
 @media (width <= 375px) {
+  .card__label {
+    inset-inline-end: 13px;
+  }
+
   .save-button {
     flex-direction: column;
   }

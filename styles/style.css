@@ -1,13 +1,12 @@
-/* Здесь вы напишете основную часть стилей страницы.
+/*
+  Main page styles.
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
+  Required classes for JavaScript:
+  like-icon
+  card__like-button
+  card__icon-button
+  is-liked
+  button__text
 */
 
 .page {
@@ -74,4 +73,20 @@
 
 .filter-8 {
   filter: brightness(1.2) contrast(1.5) saturate(1.5);
+}
+
+.card__label {
+  text-shadow:
+    -1px 0 #fff,
+    1px 0 #fff,
+    0 -1px #fff,
+    0 1px #fff;
+}
+
+@supports (text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff) {
+  .card__label {
+    -webkit-text-stroke: 1px #fff;
+    text-stroke: 1px #fff;
+    text-shadow: none;
+  }
 }

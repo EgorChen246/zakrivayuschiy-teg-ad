@@ -43,3 +43,35 @@
   line-height: 1;
   text-transform: uppercase;
 }
+
+.filter-1 {
+  filter: none;
+}
+
+.filter-2 {
+  filter: grayscale(0.8);
+}
+
+.filter-3 {
+  filter: saturate(3);
+}
+
+.filter-4 {
+  filter: hue-rotate(45deg);
+}
+
+.filter-5 {
+  filter: invert(0.8);
+}
+
+.filter-6 {
+  filter: sepia(0.9);
+}
+
+.filter-7 {
+  filter: blur(2px);
+}
+
+.filter-8 {
+  filter: brightness(1.2) contrast(1.5) saturate(1.5);
+}
